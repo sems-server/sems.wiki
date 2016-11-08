@@ -28,6 +28,11 @@ USER 1 <----> [OPENSIPS 1 - IP 111] <-------> [SEMS - IP 222] <-------> [OPENSIP
 
 > active_profile=$M($si=>src_ipmap),refuse
 
+/usr/local/etc/sems/sems.conf
+> load_plugins=wav;speex;sbc
+
+> application=sbc
+
 # FLOWS:
 
 ### FLOW 1: USER 1 call to USER 2:
@@ -36,7 +41,7 @@ USER 1 ----> [OPENSIPS 1 - IP 111] -------> [SEMS - IP 222] -------> [OPENSIPS 2
 
 /usr/local/etc/sems/etc/flow1to333.sbcprofile.conf
 
-> RURI=sip:233@118.69.247.333:5060
+> RURI=sip:tU@118.69.247.333:5060
 
 > From=sip:$fU@118.69.247.333
 
