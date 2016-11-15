@@ -33,20 +33,20 @@ LINE3: [SBC - IP 000] <-------> [OPENSIPS O_2 - IP 333] <----> USER 3
 
 
 
-/usr/local/etc/sems/etc/src_ipmap.conf
-> ^118.69.247.111=>flow1to333
+/usr/local/etc/sems/etc/rurimap.conf
+> ^9=>flow1to222
 
-> ^118.69.247.333=>flow2to111
+> ^0=>flow2to333
 
 /usr/local/etc/sems/etc/sbc.conf
-> profiles=flow1to333,flow2to111,refuse
+> profiles=flow1to222,flow2to333,refuse
 
-> regex_maps=src_ipmap
+> regex_maps=rurimap
 
-> active_profile=$M($si=>src_ipmap),refuse
+> active_profile=$M($rh=>rurimap),refuse
 
 /usr/local/etc/sems/sems.conf
-> load_plugins=wav;speex;sbc
+> load_plugins=wav;opus;sbc
 
 > application=sbc
 
@@ -54,9 +54,9 @@ LINE3: [SBC - IP 000] <-------> [OPENSIPS O_2 - IP 333] <----> USER 3
 
 ### FLOW 1: USER 1 call to USER 2:
 
-USER 1 ----> [OPENSIPS 1 - IP 111] -------> [SEMS - IP 222] -------> [OPENSIPS 2 - IP 333] ----> USER 2
+USER 1 ----> [OPENSIPS I_1 - IP 111] -------> [SBC - IP 000] -------> [OPENSIPS O_1 - IP 222] ----> USER 2
 
-/usr/local/etc/sems/etc/flow1to333.sbcprofile.conf
+/usr/local/etc/sems/etc/flow1to222.sbcprofile.conf
 
 > RURI=sip:tU@118.69.247.333:5060
 
@@ -82,9 +82,9 @@ USER 1 ----> [OPENSIPS 1 - IP 111] -------> [SEMS - IP 222] -------> [OPENSIPS 2
 > sdpfilter_list=speex,pcma
 
 
-### FLOW 2: USER 2 call to USER 1:
+### FLOW 2: USER 1 call to USER 3:
 
-USER 1 <---- [OPENSIPS 1 - IP 111] <------- [SEMS - IP 222] <------- [OPENSIPS 2 - IP 333] <---- USER 2
+USER 1 ----> [OPENSIPS I_1 - IP 111] -------> [SEMS - IP 000] -------> [OPENSIPS O_2 - IP 333] ---- >USER 3
 
 
 /usr/local/etc/sems/etc/flow2to111.sbcprofile.conf
