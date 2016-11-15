@@ -58,28 +58,30 @@ USER 1 ----> [OPENSIPS I_1 - IP 111] -------> [SBC - IP 000] -------> [OPENSIPS 
 
 /usr/local/etc/sems/etc/flow1to222.sbcprofile.conf
 
-> RURI=sip:tU@118.69.247.333:5060
+> RURI=sip:tU@118.69.247.222:5060
 
-> From=sip:$fU@118.69.247.333
+> From=sip:$fU@118.69.247.222
 
-> To=sip:$tU@118.69.247.333
+> To=sip:$tU@118.69.247.222
 
-> next_hop=118.69.247.333:5060
+> next_hop=118.69.247.222:5060
 
 
 > enable_rtprelay=yes
 
 > enable_transcoder=always
 
-> transcoder_codecs=speex/8000,pcma/8000
+> transcoder_codecs=pcmu/8000,opus/48000
 
 > prefer_existing_codecs=yes
 
-> codec_preference=speex/8000,pcma/8000
+> codec_preference=pcmu/8000,opus/48000
+
+>codec_preference_aleg=opus/48000
 
 > sdp_filter=whitelist
 
-> sdpfilter_list=speex,pcma
+> sdpfilter_list=opus,pcma
 
 
 ### FLOW 2: USER 1 call to USER 3:
@@ -87,28 +89,29 @@ USER 1 ----> [OPENSIPS I_1 - IP 111] -------> [SBC - IP 000] -------> [OPENSIPS 
 USER 1 ----> [OPENSIPS I_1 - IP 111] -------> [SEMS - IP 000] -------> [OPENSIPS O_2 - IP 333] ---- >USER 3
 
 
-/usr/local/etc/sems/etc/flow2to111.sbcprofile.conf
+/usr/local/etc/sems/etc/flow2to333.sbcprofile.conf
 
->  RURI=sip:$tU@118.69.247.111:5060
+>  RURI=sip:$tU@118.69.247.333:5060
 
->  From=sip:$fU@118.69.247.111
+>  From=sip:$fU@118.69.247.333
 
->  To=sip:$tU@118.69.247.111
+>  To=sip:$tU@118.69.247.333
 
->  next_hop=118.69.247.111:5060
+>  next_hop=118.69.247.333:5060
 
 
->  enable_rtprelay=yes
+> enable_rtprelay=yes
 
->  enable_transcoder=always
+> enable_transcoder=always
 
->  transcoder_codecs=pcma/8000,speex/8000
+> transcoder_codecs=pcmu/8000,opus/48000
 
->  prefer_existing_codecs=yes
+> prefer_existing_codecs=yes
 
->  codec_preference=pcma/8000,speex/8000
+> codec_preference=pcmu/8000,opus/48000
 
->  sdp_filter=whitelist
+>codec_preference_aleg=opus/48000
 
->  sdpfilter_list=pcma,speex
+> sdp_filter=whitelist
 
+> sdpfilter_list=opus,pcma
