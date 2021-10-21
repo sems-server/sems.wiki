@@ -29,10 +29,10 @@ Last time tested on 2021-10-21 using CentOS-7-x86_64-Minimal-2009.iso with yum -
 `sed -i "s|#USE_SPANDSP\+|USE_SPANDSP|g" /usr/src/sems/Makefile.defs`
 
 ### fixing python
-ln -s /usr/lib64/libpython3.so /usr/lib64/libpython3.6.so
+`ln -s /usr/lib64/libpython3.so /usr/lib64/libpython3.6.so`
 
 ### disabling broken modules
-sed -i "s|#exclude_app_modules = py_sems ivr mailbox pin_collect conf_auth mp3 examples\+|exclude_app_modules = ivr pin_collect conf_auth examples|g" /usr/src/sems/Makefile.defs
+`sed -i "s|#exclude_app_modules = py_sems ivr mailbox pin_collect conf_auth mp3 examples\+|exclude_app_modules = ivr pin_collect conf_auth examples|g" /usr/src/sems/Makefile.defs`
 
 ### install
 
