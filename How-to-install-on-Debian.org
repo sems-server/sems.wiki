@@ -1,6 +1,5 @@
 # Welcome to the sems wiki!
 
-* How to install (Debian):
 1. sudo apt-get install debhelper devscripts
 
 2. sudo apt-get install g++ make libspandsp-dev flite-dev libspeex-dev libopus-dev libssl-dev python-dev python-sip-dev openssl libev-dev libmysql++-dev libevent-dev libxml2-dev libcurl4-openssl-dev
