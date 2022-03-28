@@ -17,5 +17,3 @@ sudo apt-get install g++ make libspandsp-dev flite-dev libspeex-dev libopus-dev 
 libxml2-dev libcurl4-openssl-dev default-libmysqld-dev libgsm1-dev libmysqlcppconn-dev libhiredis-dev
 
 ```
-
-* SBC module
