@@ -24,6 +24,8 @@ ln -s pkg/deb/buster/ ./debian
 apt-get install debhelper devscripts flite1-dev libcurl4-openssl-dev libev-dev \
 libevent-dev libhiredis-dev libmysqlcppconn-dev libspandsp-dev libspeex-dev \
 libgsm1-dev libopus-dev libssl-dev libxml2-dev python-dev -y
+
+Note, selecting 'python-dev-is-python2' instead of 'python-dev'
 ```
 
 ```
