@@ -34,6 +34,10 @@ apt-get install libbcg729-0 libbcg729-dev -y
 
 And modify exclude_core_modules parameter in the Makefile.defs:
 exclude_core_modules = g729 silk codec2 => exclude_core_modules = ivr silk codec2
+
+Add flags in debian/rules (not sure if it is needed, but as is):
+CPPFLAGS += -DHAVE_XMLRPCPP_SSL -DSEMS_USE_SPANDSP=yes -DSEMS_USE_LIBSAMPLERATE=yes -DSEMS_USE_ZRTP=NO -DSEMS_USE_MP3=yes -DSEMS_USE_ILBC=yes -DSEMS_USE_G729=yes -DSEMS_USE_OPUS=yes
+
 ```
 
 ```
