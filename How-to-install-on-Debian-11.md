@@ -29,6 +29,14 @@ Note, selecting 'python-dev-is-python2' instead of 'python-dev'
 ```
 
 ```
+If you need codec G729:
+apt-get install libbcg729-0 libbcg729-dev -y
+
+And modify exclude_core_modules parameter in the Makefile.defs:
+exclude_core_modules = g729 silk codec2 => exclude_core_modules = ivr silk codec2
+```
+
+```
 comment packages in Build-Depends: in debian/control
 #               python-dev
 #               python-sip-dev
